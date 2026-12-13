@@ -1,0 +1,4 @@
+import {cartReducer} from '../src/context/cartReducer';
+const product={id:1,title:'Phone',price:10,stock:2};
+test('adds, merges and caps quantity',()=>{let cart=[];cart=cartReducer(cart,{type:'ADD_TO_CART',product});cart=cartReducer(cart,{type:'ADD_TO_CART',product});cart=cartReducer(cart,{type:'INCREASE_QUANTITY',id:1});expect(cart).toHaveLength(1);expect(cart[0].quantity).toBe(2);expect(cart.reduce((sum,item)=>sum+item.price*item.quantity,0)).toBe(20);});
+test('decrease floor, removal and restoration',()=>{let cart=cartReducer([],{type:'RESTORE_CART',items:[{...product,quantity:5},{...product,quantity:1}]});expect(cart).toHaveLength(1);expect(cart[0].quantity).toBe(2);cart=cartReducer(cart,{type:'DECREASE_QUANTITY',id:1});cart=cartReducer(cart,{type:'DECREASE_QUANTITY',id:1});expect(cart[0].quantity).toBe(1);expect(cartReducer(cart,{type:'REMOVE_FROM_CART',id:1})).toEqual([]);});
